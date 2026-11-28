@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TermRonin – SSH &amp; NetOps · Support</title>
+  <meta name="description" content="Support for TermRonin, an SSH, SFTP and network tools app for iPhone and iPad. Troubleshooting, macros, purchases and contact.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="mark">T&gt;</span>TermRonin</a>
+      <nav class="links">
+        <a href="index.html" aria-current="page">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">SSH &amp; NetOps for iPhone and iPad</div>
+      <h1>Connect. Command. <span class="accent">Conquer.</span></h1>
+      <p class="lede">TermRonin is a terminal and network toolkit for people who run servers and networks. It has SSH and SFTP, Telnet, network diagnostics, snippets and SSH macros. Your hosts and credentials stay on your device.</p>
+      <div class="prompt">ronin@iphone:~$ ssh you@your-server<span class="caret"></span></div>
+    </section>
+
+    <section>
+      <h2>What's inside</h2>
+      <div class="grid">
+        <div class="card"><h3>SSH terminal</h3><p>Password, key and keyboard-interactive sign-in, host fingerprint checks, xterm support, themes and a customisable key toolbar.</p></div>
+        <div class="card"><h3>SFTP files</h3><p>Browse, upload, download, rename and edit files on your servers, with a transfer queue.</p></div>
+        <div class="card"><h3>Network toolbox</h3><p>Port checks, DNS, TLS certificates, HTTP tests, subnet and optical calculators, and formatters.</p></div>
+        <div class="card"><h3>Snippets and macros</h3><p>Snippets are free. SSH Macros run multi-step command sequences and come with the Supporter Edition.</p></div>
+      </div>
+    </section>
+
+    <section id="ssh">
+      <h2>SSH troubleshooting</h2>
+      <details><summary>"Connection refused" or "timed out"</summary><div>
+        <p>Check the host address and port (SSH normally uses <code>22</code>). Make sure the SSH server is running and that a firewall allows your connection. If the server is on a private network such as Tailscale or your home LAN, connect to that network on your iPhone first. If iOS asks for Local Network access, allow it; you can change this later in iOS Settings → TermRonin.</p>
+      </div></details>
+      <details><summary>"Host key changed" warning</summary><div>
+        <p>TermRonin remembers each server's fingerprint and blocks the connection if it changes. This happens after a server is reinstalled or rebuilt, but it can also mean someone is intercepting the connection. Compare the new fingerprint with the one on the server (<code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>) before you accept it.</p>
+      </div></details>
+      <details><summary>Key sign-in fails</summary><div>
+        <p>Import the private key in Settings → SSH keys, either by pasting it or by choosing the key file. If the key has a passphrase, enter it when asked. Add the matching public key to <code>~/.ssh/authorized_keys</code> on the server. Ed25519 and RSA keys in OpenSSH format are supported.</p>
+      </div></details>
+      <details><summary>vim, htop or tmux look wrong</summary><div>
+        <p>Try a different terminal theme or font size, and make sure <code>TERM</code> on the server is <code>xterm-256color</code>. Use the toolbar for Esc, Ctrl, Tab, arrows and function keys.</p>
+      </div></details>
+    </section>
+
+    <section id="macros">
+      <h2>Using SSH Macros</h2>
+      <p>Macros are part of the Supporter Edition. Open them with the Macro button on the terminal toolbar or from Settings → SSH Macros.</p>
+      <ul>
+        <li><strong>Create or edit:</strong> add steps (commands, waits and prompts) and variables such as <code>{{service}}</code>. Variable values are quoted for the shell before they are sent.</li>
+        <li><strong>Preview:</strong> before a run, TermRonin shows every command exactly as it will be sent.</li>
+        <li><strong>Safeguards:</strong> steps marked as risky ask for confirmation. You can pause, resume or cancel a run at any time. While a macro is typing, the keyboard is locked, except when the server asks for a password or a yes/no answer.</li>
+        <li><strong>History and sharing:</strong> each run is saved in the macro run history on your device. You can export and import macros as files, and exports never contain passwords.</li>
+      </ul>
+    </section>
+
+    <section id="purchases">
+      <h2>Purchases</h2>
+      <div class="grid">
+        <div class="card"><h3>Supporter Edition</h3><p>A one-time, non-consumable purchase that permanently unlocks SSH Macros on your Apple Account. It is not a subscription.</p></div>
+        <div class="card"><h3>Small Coffee and Developer Fuel</h3><p>Optional tips that you can buy as many times as you like. Tips do not unlock any features. They only support development.</p></div>
+      </div>
+      <h3>Restore your Supporter Edition</h3>
+      <p>On a new device or after reinstalling, open Settings → Supporter Edition → Restore Purchases, using the same Apple Account you bought with. Tips are consumable, so they are not restored.</p>
+      <h3>Refunds</h3>
+      <p>All payments are processed by Apple. To request a refund, visit <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+      <p>Everything else in TermRonin stays free, with no ads and no subscriptions.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details><summary>Do I need an account?</summary><div><p>No. TermRonin has no sign-up and no developer servers storing your data.</p></div></details>
+      <details><summary>Where are my passwords stored?</summary><div><p>Passwords, private keys and tokens are stored in your device's iOS Keychain and are kept only on this device. They are never included in exports.</p></div></details>
+      <details><summary>Is TermRonin a VPN or remote desktop app?</summary><div><p>No. It connects directly to servers you configure. If you use a VPN such as Tailscale, keep using its own app; TermRonin can show which VPN interface is active.</p></div></details>
+      <details><summary>Does Terminal AI send my data anywhere?</summary><div><p>Only if you turn on Cloud AI and agree to the consent screen. Your messages are sent with passwords, keys and tokens removed first. You can use your own Ollama server or Local-only mode instead. See the <a href="privacy.html">Privacy Policy</a>.</p></div></details>
+      <details><summary>Is Telnet safe?</summary><div><p>Telnet is unencrypted and is off by default. Use it only on trusted networks or with equipment that has no SSH.</p></div></details>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div>
+          <h2 style="margin-bottom:4px">Contact the developer</h2>
+          <p style="margin:0;color:var(--muted)">James Sun · Questions, bug reports and feature requests. Please never send passwords or private keys.</p>
+        </div>
+        <a class="button" href="mailto:jxmessun@icloud.com?subject=TermRonin%20Support">jxmessun@icloud.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 James Sun. All rights reserved.</span>
+      <span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="mailto:jxmessun@icloud.com">Contact</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · TermRonin</title>
+  <meta name="description" content="Privacy Policy for TermRonin – SSH & NetOps.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="mark">T&gt;</span>TermRonin</a>
+      <nav class="links">
+        <a href="index.html">Support</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap doc">
+    <div class="eyebrow">Legal</div>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 28 November 2026</p>
+
+    <p>TermRonin – SSH &amp; NetOps ("TermRonin", "the app") is developed by James Sun. This policy explains what data the app handles and where it goes. In short, TermRonin has no accounts, no advertising, no analytics and no tracking. The developer does not run servers that collect your data.</p>
+
+    <h2>Data stored on your device</h2>
+    <ul>
+      <li><strong>Credentials.</strong> Passwords, private keys, passphrases and API tokens are stored in the iOS Keychain with "this device only" protection, so they are not moved to another device. They are never included in exports.</li>
+      <li><strong>App data.</strong> Host profiles, groups, tags, known host fingerprints, snippets, macros, macro run history, connection history, a local audit log and your settings are stored in the app's storage on your device. Session logs, when enabled, mask passwords.</li>
+      <li><strong>Face ID, Touch ID and PIN.</strong> App lock uses Apple's LocalAuthentication. The app never receives your biometric data.</li>
+    </ul>
+    <p>You can delete hosts, keys, macros, history and other items in the app at any time. Deleting the app removes its app data from your device.</p>
+
+    <h2>Connections you start</h2>
+    <p>TermRonin connects only to the addresses you enter or choose. These include SSH, SFTP and Telnet servers, VNC servers, your own Guacamole gateway, your own Ollama server (reached over SSH), and the targets of network tools such as port checks, DNS lookups, TLS inspection and HTTP tests. The data you send in these sessions goes straight to those servers and is not sent to the developer. Telnet and VNC without encryption are not secure, and the app warns you about this.</p>
+    <p>The app asks for Local Network permission so that it can reach devices on your local network.</p>
+
+    <h2>Optional features that use third-party services</h2>
+    <ul>
+      <li><strong>Cloud AI in Terminal AI (off by default).</strong> Cloud AI turns on only after you agree to its consent screen. It then sends the messages you type or choose to share to Google (Gemini) or Anthropic (Claude), depending on the model you pick, through the Vercel AI Gateway. If that model is unavailable, the request may go to OpenAI instead. Before sending, the app replaces passwords, keys and tokens with <code>[REDACTED]</code>. Your Keychain, saved passwords, private keys and host list are never sent. You can withdraw consent in Terminal AI, or turn on Local-only AI in Settings. Privacy policies: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>, <a href="https://openai.com/policies/privacy-policy">OpenAI</a>, <a href="https://vercel.com/legal/privacy-policy">Vercel</a>.</li>
+      <li><strong>Tailscale device list (optional).</strong> If you add a Tailscale API access token, it is stored in your Keychain and sent only to <code>api.tailscale.com</code> to list your tailnet's devices. See <a href="https://tailscale.com/privacy-policy">Tailscale's privacy policy</a>.</li>
+    </ul>
+
+    <h2>Purchases</h2>
+    <p>In-app purchases (the Supporter Edition and the optional coffee tips) are handled by Apple through StoreKit. The developer never sees your payment details. The app checks your purchases on the device with StoreKit to unlock the Supporter Edition. Apple's handling of this data is covered by <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
+
+    <h2>App Store listing check</h2>
+    <p>The About page asks Apple's public App Store lookup service (<code>itunes.apple.com</code>) whether the app is listed, so it shows store links only when they work. This request contains the app's ID and no personal data.</p>
+
+    <h2>Diagnostics</h2>
+    <p>TermRonin contains no analytics, crash-reporting or advertising SDKs. If you have chosen to share analytics with app developers in iOS Settings, Apple may give the developer anonymous crash reports and usage statistics under Apple's terms.</p>
+
+    <h2>Third-party code</h2>
+    <p>The app includes open-source libraries, including Citadel and SwiftNIO SSH for SSH and SFTP, and SwiftTerm for terminal emulation. These run on your device and do not collect data. You can find their licenses under Settings → About TermRonin → Open Source Licenses.</p>
+
+    <h2>Children</h2>
+    <p>TermRonin is a technical tool. It is not directed at children and does not knowingly collect any personal information.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the updated version will be posted on this page with a new date.</p>
+
+    <h2>Contact</h2>
+    <p>For questions about privacy, contact James Sun at <a href="mailto:jxmessun@icloud.com">jxmessun@icloud.com</a>.</p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 James Sun. All rights reserved.</span>
+      <span><a href="index.html">Support</a> · <a href="terms.html">Terms of Use</a></span>
+    </div>
+  </footer>
+</body>
+</html>
